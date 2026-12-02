@@ -10,7 +10,8 @@ const MENU = {
     { title: "壁掛けに追加するもの", items: [
       { k: "auto",    name: "お掃除機能付き",   price: 7700, unit: "台", max: "wall", add: true },
       { k: "bunkai",  name: "完全分解洗浄",     price: 6600, unit: "台", max: "wall", add: true, desc: "ドレンパン・送風ファンを取り外して洗浄" },
-      { k: "set",     name: "消臭・ドレンパンセット", price: 1100, unit: "台", max: "wall", add: true, desc: "消臭抗菌コート＋ドレンパン分解清掃（外れない一体型はドレンホース洗浄）" }
+      { k: "set",     name: "消臭セット", price: 1100, unit: "台", max: "wall", add: true, desc: "消臭抗菌コート" },
+      { k: "drainpan", name: "ドレンパン分解清掃", price: 3300, unit: "台", max: "wall", add: true }
     ]}
   ]},
   house: { name: "水回り", groups: [
