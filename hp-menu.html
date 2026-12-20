@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>同業者向けホームページ制作メニュー｜みっちゃん本舗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a44;
+    --navy-2:#14365c;
+    --teal:#0e7c7b;
+    --teal-2:#0a9a94;
+    --teal-light:#e6f4f3;
+    --bg:#f7f8f9;
+    --card:#ffffff;
+    --text:#1a2430;
+    --muted:#5b6b7d;
+    --line:#dde3e8;
+    --accent:#f2b705;
+    --trial-bg:#fff7d6;
+    --trial-border:#e6c200;
+    --trial-text:#5c4a00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1520;
+      --card:#162233;
+      --text:#eef2f6;
+      --muted:#a8b6c4;
+      --line:#2a3a4f;
+      --teal-light:#132e33;
+      --trial-bg:#2b2406;
+      --trial-border:#8a7500;
+      --trial-text:#ffe98a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans JP",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  /* Trial banner */
+  .trial-banner{background:var(--trial-bg);border-bottom:2px solid var(--trial-border);color:var(--trial-text);text-align:center;padding:10px 16px;font-size:13px;font-weight:700;letter-spacing:.02em}
+  .trial-banner span{display:inline-block;background:var(--trial-text);color:var(--trial-bg);padding:2px 10px;border-radius:999px;font-size:11px;margin-right:8px;vertical-align:2px;letter-spacing:.08em}
+  /* Hero */
+  .hero{background:var(--navy);color:#fff;padding:0 20px 44px;position:relative;overflow:hidden}
+  .hero-inner{max-width:960px;margin:0 auto;padding-top:28px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-size:13px;letter-spacing:.12em;font-weight:700;opacity:.9}
+  .brand b{font-size:15px;letter-spacing:.04em}
+  .hero-badge{font-size:12px;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px}
+  .hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,6vw,44px);line-height:1.25;margin:28px 0 14px;font-weight:900;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:#5eead4}
+  .hero-lead{font-size:16px;line-height:1.9;opacity:.92;max-width:680px;margin:0}
+  .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+  .hero-point{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px}
+  .hero-point strong{display:block;font-size:20px;line-height:1.2}
+  .hero-point small{opacity:.85;font-size:12.5px;line-height:1.6;display:block;margin-top:6px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  section{padding:44px 0 8px}
+  .section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+  .num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:2px}
+  @media(prefers-color-scheme:dark){.num{background:var(--teal)}}
+  .section-head h2{margin:0;font-size:24px;line-height:1.35;letter-spacing:.01em}
+  .section-head p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  /* Included */
+  .included-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .inc-item{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+  .inc-item h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .inc-icon{width:32px;height:32px;border-radius:8px;background:var(--teal-light);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+  .inc-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  .inc-item.full{grid-column:1/-1;background:var(--teal-light);border-color:transparent}
+  /* Pricing */
+  .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+  .price-card.recommended{border:2px solid var(--teal);box-shadow:0 8px 28px rgba(14,124,123,.14)}
+  .rec-label{position:absolute;top:-13px;left:20px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .price-card h3{margin:0;font-size:18px}
+  .price-card .desc{color:var(--muted);font-size:13.5px;margin:6px 0 14px;min-height:44px}
+  .price{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .price small{font-size:13px;font-weight:500;color:var(--muted)}
+  .price-note{font-size:12px;color:var(--muted);margin-top:4px}
+  .checklist{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px dashed var(--line)}
+  .checklist li{padding:6px 0 6px 26px;position:relative;font-size:14.5px}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:6px;width:18px;height:18px;background:var(--teal);color:#fff;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:900}
+  .checklist li.muted{color:var(--muted)}
+  .checklist li.muted::before{background:#cbd5e1;color:#fff}
+  .maintenance{margin-top:16px;background:var(--navy);color:#fff;border-radius:16px;padding:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .maintenance h3{margin:0;font-size:17px}
+  .maintenance p{margin:4px 0 0;opacity:.88;font-size:14px;max-width:560px}
+  .maintenance .m-price{font-size:28px;font-weight:900;white-space:nowrap}
+  .maintenance .m-price small{font-size:13px;font-weight:500;opacity:.8}
+  /* Options */
+  .options{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .options th,.options td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+  .options tr:last-child td{border-bottom:none}
+  .options th{width:55%;font-weight:500}
+  .options td{font-weight:700;text-align:right;white-space:nowrap}
+  .options td span{font-weight:400;color:var(--muted);font-size:12.5px}
+  .real-cost{margin-top:12px;font-size:13.5px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+  /* Flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+  .step-no{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+  .step h3{margin:6px 0 6px;font-size:15.5px;line-height:1.4}
+  .step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  /* Benefit */
+  .benefit{border:1.5px solid var(--teal);background:linear-gradient(180deg,var(--teal-light),var(--card));border-radius:16px;padding:22px;display:flex;gap:16px}
+  .benefit-mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px}
+  .benefit h3{margin:0;font-size:17px}
+  .benefit p{margin:6px 0 0;font-size:14.5px;line-height:1.8}
+  /* Terms */
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .term dt{font-weight:700;font-size:14px;margin-bottom:4px}
+  .term dd{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  .promise{background:var(--navy);color:#fff;border-radius:16px;padding:24px;margin-top:16px}
+  .promise h3{margin:0 0 8px;font-size:17px}
+  .promise p{margin:0;opacity:.92;font-size:14.5px;line-height:1.85}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding:28px 20px 36px;text-align:center}
+  footer .f-brand{font-weight:700;letter-spacing:.04em}
+  footer p{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+  .trial-foot{display:inline-block;margin-top:14px;font-size:12px;border:1px solid var(--trial-border);background:var(--trial-bg);color:var(--trial-text);padding:6px 12px;border-radius:999px;font-weight:700}
+  @media(max-width:700px){
+    .hero-points{grid-template-columns:1fr}
+    .included-grid,.pricing-grid,.terms{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .price-card .desc{min-height:auto}
+    .maintenance{flex-direction:column;align-items:flex-start}
+  }
+  @media(max-width:420px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">エアコンクリーニング <b>みっちゃん本舗</b></div>
+      <div class="hero-badge">清掃業の同業者向け</div>
+    </div>
+    <h1>現場で使っている仕組みを、<br>そのまま<em>あなたの店</em>にも。</h1>
+    <p class="hero-lead">ホームページ＋予約フォーム＋顧客台帳のセット制作です。みっちゃん本舗 本店・宮崎中央店で実際に運用している形をベースに、あなたの店舗情報・料金に合わせて作ります。作って終わりではなく、予約が入ってから台帳で管理するまでが一続きになる仕組みです。</p>
+    <p style="margin:16px 0 0;display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700">販売対象：宮崎県外の清掃事業者様限定（宮崎県内の事業者様は対象外）</p>
+    <div class="hero-points">
+      <div class="hero-point"><strong>自店で運用中</strong><small>本店で毎日使っている予約・台帳の仕組みが土台です。机上の提案ではありません。</small></div>
+      <div class="hero-point"><strong>予約の約8割がリピート</strong><small>当店では顧客台帳からのご案内がリピートにつながっています。新規を台帳に残すことが土台になります。※当店実績</small></div>
+      <div class="hero-point"><strong>すべて あなた名義</strong><small>制作はあなたのGoogleアカウント上、ドメインもあなた名義。後から困らない形で引き渡します。</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- セット内容 -->
+  <section id="included">
+    <div class="section-head">
+      <div class="num">1</div>
+      <div><h2>セット内容</h2><p>ホームページ単体ではなく、予約受付から顧客管理までをセットにしています。下の2つはフルセットのみに含まれます。</p></div>
+    </div>
+    <div class="included-grid">
+      <div class="inc-item"><h3><span class="inc-icon">🌐</span>ホームページ本体</h3><p>スマホ対応、独自ドメイン設定込み。</p></div>
+      <div class="inc-item"><h3><span class="inc-icon">📝</span>予約フォーム</h3><p>自動返信メール、予約番号の自動付与。</p></div>
+      <div class="inc-item"><h3><span class="inc-icon">📒</span>顧客台帳</h3><p>Googleスプレッドシート。予約一覧と台帳が連動します。</p></div>
+      <div class="inc-item"><h3><span class="inc-icon">📍</span>Googleビジネスプロフィール初期整備 <span style="font-size:11px;background:var(--teal);color:#fff;padding:2px 8px;border-radius:999px">フルセットのみ</span></h3><p>カテゴリ・サービス・写真・ウェブサイト欄の初期整備。</p></div>
+      <div class="inc-item full"><h3><span class="inc-icon">🎓</span>使い方レクチャー 1回 <span style="font-size:11px;background:var(--teal);color:#fff;padding:2px 8px;border-radius:999px">フルセットのみ</span></h3><p>台帳の見方・予約対応の流れを説明します。</p></div>
+    </div>
+  </section>
+
+  <!-- 価格 -->
+  <section id="price">
+    <div class="section-head">
+      <div class="num">2</div>
+      <div><h2>料金 — 制作費（税込）</h2><p>価格はすべて税込です。販売対象：宮崎県外の清掃事業者様限定（宮崎県内の事業者様は対象外）</p></div>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card">
+        <h3>スタンダードセット</h3>
+        <p class="desc">ホームページと予約の仕組みをまず揃えたい方へ。集客の土台が一通り入ります。</p>
+        <div class="price">165,000<small>円（税込）</small></div>
+        <div class="price-note">一括 ／ 着手金50%・納品後50%</div>
+        <ul class="checklist">
+          <li>ホームページ本体（スマホ対応）</li>
+          <li>予約フォーム（自動返信・予約番号付与）</li>
+          <li>顧客台帳（スプレッドシート連動）</li>
+          <li>独自ドメイン設定</li>
+          <li class="muted">Googleビジネスプロフィール初期整備は含みません</li>
+          <li class="muted">使い方レクチャーは含みません</li>
+        </ul>
+      </article>
+
+      <article class="price-card recommended">
+        <div class="rec-label">おすすめ — 全部入り</div>
+        <h3>フルセット</h3>
+        <p class="desc">Googleマップ対策と使い方の説明まで含めた、迷わず始められるセットです。</p>
+        <div class="price">220,000<small>円（税込）</small></div>
+        <div class="price-note">一括 ／ 着手金50%・納品後50%</div>
+        <ul class="checklist">
+          <li>スタンダードセットのすべて</li>
+          <li>Googleビジネスプロフィール初期整備</li>
+          <li>使い方レクチャー 1回</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="price-card" style="margin-top:16px">
+      <h3>入門プラン</h3>
+      <p class="desc" style="min-height:auto">まずはホームページだけを持ちたい方へ。予約フォーム・顧客台帳は含まない、ホームページのみのプランです。</p>
+      <div class="price">98,000<small>円（税込）</small></div>
+      <div class="price-note">一括 ／ 着手金50%・納品後50%</div>
+      <ul class="checklist">
+        <li>ホームページ本体（スマホ対応）</li>
+        <li>独自ドメイン設定</li>
+        <li class="muted">予約フォームは含みません</li>
+        <li class="muted">顧客台帳は含みません</li>
+        <li class="muted">Googleビジネスプロフィール初期整備は含みません</li>
+        <li class="muted">使い方レクチャーは含みません</li>
+      </ul>
+    </article>
+
+    <div class="maintenance">
+      <div>
+        <h3>保守プラン（任意）</h3>
+        <p>価格・文面の差し替え 月2回まで、フォーム動作確認、不具合対応。</p>
+      </div>
+      <div class="m-price">月額 5,500<small>円（税込）</small></div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;font-size:17px">オプション（税込）</h3>
+    <table class="options" aria-label="オプション料金">
+      <tr><th>ロゴマーク制作</th><td>33,000円</td></tr>
+      <tr><th>名刺デザイン</th><td>16,500円</td></tr>
+      <tr><th>チラシデザイン</th><td>33,000円</td></tr>
+      <tr><th>追加ページ</th><td>11,000円 <span>／1ページ</span></td></tr>
+      <tr><th>Google広告の初期設定</th><td>33,000円</td></tr>
+    </table>
+    <div class="real-cost">別途実費：ドメイン取得費 年1,000〜3,000円程度（お客様名義で取得）</div>
+
+    <div class="benefit" style="margin-top:20px">
+      <div class="benefit-mark">特</div>
+      <div>
+        <h3>技術研修の受講生特典について</h3>
+        <p><strong>上級ハウスクリーニング開業研修</strong>の受講生は、従来の特典どおり<strong>制作費無料</strong>です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れ -->
+  <section id="flow">
+    <div class="section-head">
+      <div class="num">3</div>
+      <div><h2>申込から公開までの流れ</h2><p>いきなり本番にはしません。デザイン案を見て、直してから公開します。</p></div>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="step-no">Step 01</div><h3>相談・ヒアリング</h3><p>現状と作りたい形を確認</p></div>
+      <div class="step"><div class="step-no">Step 02</div><h3>素材の受け渡し</h3><p>写真・料金・店舗情報</p></div>
+      <div class="step"><div class="step-no">Step 03</div><h3>デザイン案の確認</h3><p>見て直してから本番へ</p></div>
+      <div class="step"><div class="step-no">Step 04</div><h3>公開・レクチャー</h3><p>使い方を説明して引き渡し</p></div>
+    </div>
+  </section>
+
+  <!-- 条件 -->
+  <section id="terms">
+    <div class="section-head">
+      <div class="num">4</div>
+      <div><h2>条件・進め方</h2><p>後で揉めないよう、最初に決めておくことです。</p></div>
+    </div>
+    <dl class="terms">
+      <div class="term"><dt>制作アカウント・ドメイン</dt><dd>制作はお客様ご自身のGoogleアカウント上で行い、ドメインもお客様名義です。他店の土台を当方のアカウントに載せません。</dd></div>
+      <div class="term"><dt>お支払い</dt><dd>着手金50%、納品後50%<br>クレジットカード分割払い対応（準備中）</dd></div>
+      <div class="term"><dt>納期の目安</dt><dd>素材（写真・料金表など）が揃ってから2〜3週間</dd></div>
+      <div class="term"><dt>修正について</dt><dd>納品前の修正2回まで無料</dd></div>
+    </dl>
+
+    <div class="promise">
+      <h3>まずは相談から</h3>
+      <p>今のホームページや予約の受け方で困っていること、作りたい形を聞かせてください。いきなり契約にはしません。デザイン案を見て、直してから本番公開へ進みます。</p>
+      <p style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)"><strong>お問い合わせ先</strong><br>エアコンクリーニングみっちゃん本舗　橋口淳<br>電話 <a href="tel:08035315425" style="color:#5eead4;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:.02em">080-3531-5425</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="f-brand">エアコンクリーニングみっちゃん本舗　橋口淳</div>
+  <p>お問い合わせ：電話 <a href="tel:08035315425">080-3531-5425</a></p>
+  <p>販売対象：宮崎県外の清掃事業者様限定（宮崎県内の事業者様は対象外）</p>
+</footer>
+
+</body>
+</html>
