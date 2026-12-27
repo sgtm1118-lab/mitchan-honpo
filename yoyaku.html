@@ -168,7 +168,7 @@
       .menu-sub { display: block; font-size: 14px; color: var(--muted); font-weight: 400; }
       .menu-price { display: block; font-size: 14px; color: var(--muted); }
       .menu-price strong { color: var(--ink); font-size: 16px; white-space: nowrap; }
-      .menu-price s { margin-right: 6px; white-space: nowrap; }
+      .menu-price .normal-price { margin-right: 6px; white-space: nowrap; text-decoration: none; }
       .confirm-table s { color: var(--muted); margin-right: 6px; }
       .stepper { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
       .stepper button {
@@ -236,7 +236,7 @@
       }
       .set-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
       .set-price { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
-      .set-price s { margin-right: 6px; white-space: nowrap; }
+      .set-price .normal-price { margin-right: 6px; white-space: nowrap; text-decoration: none; }
       .set-price strong { color: var(--ink); font-size: 18px; white-space: nowrap; }
       .set-note { margin: 2px 0 12px; font-size: 13.5px; color: var(--muted); }
       .menu-row.locked { opacity: .45; }
@@ -524,7 +524,7 @@
           <h3 class="group-title">水回りクリーニング</h3>
           <p class="set-group-label">年末大掃除キャンペーン セットメニュー</p>
           <div id="setMenu"></div>
-          <p class="set-note">※浴室の鏡水垢除去、エプロン内部洗浄、浴室換気扇分解清掃、風呂釜洗浄は別料金オプションになります。</p>
+          <p class="set-note">※浴室の鏡水垢除去、エプロン内部洗浄、浴室換気扇分解清掃、浴槽追い焚き配管洗浄は別料金オプションになります。</p>
           <div id="waterMenu"></div>
 
           <h3 class="group-title">浴室クリーニングオプション</h3>
@@ -788,7 +788,7 @@
 
       /* ---------- メニュー定義 ---------- */
       var ITEMS = [
-        { id: "wall",    group: "ac",    name: "壁掛けエアコン",       price: 8800,  unit: "台", sub: "" },
+        { id: "wall",    group: "ac",    name: "壁掛けエアコン",       price: 8800,  normal: 11000, unit: "台", sub: "※エアコンクリーニングをご依頼のお客様には、トイレ清掃（便器内のみ限定・ウォシュレットは対象外）を無料で行います！" },
         { id: "ceiling", group: "ac",    name: "天井埋込エアコン",     price: 22000, unit: "台", sub: "" },
         { id: "cleanFn", group: "addon", name: "お掃除機能付き",       price: 7700,  unit: "台", sub: "壁掛けエアコンに追加" },
         { id: "full",    group: "addon", name: "完全分解洗浄",         price: 6600,  unit: "台", sub: "壁掛けエアコンに追加" },
@@ -796,14 +796,14 @@
         { id: "drain",   group: "addon", name: "ドレンパン分解清掃",   price: 3300,  unit: "台", sub: "壁掛けエアコンに追加" },
         { id: "bath",    group: "water", name: "浴室",                 price: 18700, normal: 19800, unit: "か所", sub: "" },
         { id: "kitchen", group: "water", name: "キッチン",             price: 17050, normal: 18700, unit: "か所", sub: "" },
-        { id: "hood",    group: "water", name: "レンジフード",         price: 14850, normal: 16500, unit: "か所", sub: "" },
-        { id: "boiler",  group: "water", name: "風呂釜洗浄",           price: 12100, unit: "か所", sub: "" },
+        { id: "hood",    group: "water", name: "レンジフード",         price: 15840, normal: 17600, unit: "か所", sub: "" },
+        { id: "boiler",  group: "water", name: "浴槽追い焚き配管洗浄", price: 14850, normal: 16500, unit: "か所", sub: "" },
         { id: "toilet",  group: "water", name: "トイレ",               price: 8800,  normal: 9900,  unit: "か所", sub: "" },
         { id: "wash",    group: "water", name: "洗面所",               price: 7700,  normal: 8800,  unit: "か所", sub: "" },
         { id: "mirror",  group: "bathopt", name: "鏡水垢除去",           price: 5500,  unit: "か所", sub: "" },
         { id: "bathFan", group: "bathopt", name: "浴室換気扇分解清掃",   price: 7700,  unit: "か所", sub: "" },
         { id: "apron",   group: "bathopt", name: "エプロン内部洗浄",     price: 5500,  unit: "か所", sub: "" },
-        { id: "boilerOpt", group: "bathopt", name: "風呂釜洗浄",         price: 12100, unit: "か所", sub: "※雑菌数値検査付き" }
+        { id: "boilerOpt", group: "bathopt", name: "浴槽追い焚き配管洗浄", price: 14850, normal: 16500, unit: "か所", sub: "※雑菌数値検査付き" }
       ];
       var counts = {};
       ITEMS.forEach(function (it) { counts[it.id] = 0; });
@@ -812,7 +812,7 @@
 
       /* ---------- キャンペーンセット定義 ---------- */
       var SETS = [
-        { id: "setKitchen", name: "キッチン・レンジフードセット", price: 29700, normal: 35200, off: "16%OFF", sub: "キッチン＋レンジフード", components: ["kitchen", "hood"] },
+        { id: "setKitchen", name: "キッチン・レンジフードセット", price: 29700, normal: 36300, off: "18%OFF", sub: "キッチン＋レンジフード", components: ["kitchen", "hood"] },
         { id: "setBath", name: "浴室・洗面台・トイレセット", price: 33000, normal: 37400, off: "12%OFF", sub: "浴室＋洗面台＋トイレ", components: ["bath", "wash", "toilet"] }
       ];
       var setSelected = { setKitchen: false, setBath: false };
@@ -856,7 +856,7 @@
           row.innerHTML =
             '<div><span class="menu-name"></span>' +
             (it.sub ? '<span class="menu-sub"></span>' : "") +
-            '<span class="menu-price">' + (it.normal ? "<s>" + yen(it.normal) + "</s>" : "") + "<strong></strong>／" + it.unit + "</span>" +
+            '<span class="menu-price">' + (it.normal ? '<span class="normal-price">通常価格 ' + yen(it.normal) + " →</span>" : "") + "<strong></strong>／" + it.unit + "</span>" +
             '<span class="menu-lock-note">セットに含まれるため選択できません</span></div>' +
             '<div class="stepper">' +
             '<button type="button" data-act="minus" aria-label="減らす">−</button>' +
@@ -864,7 +864,7 @@
             '<button type="button" data-act="plus" aria-label="増やす">＋</button>' +
             "</div>";
           row.querySelector(".menu-name").textContent = it.name;
-          if (it.sub) row.querySelector(".menu-sub").textContent = it.sub;
+          if (it.sub) { var ms = row.querySelector(".menu-sub"); ms.textContent = it.sub; if (it.id === "wall") { ms.style.cssText = "display:block;background:#fff3cd;border:2px solid #e67e22;color:#c0392b;font-weight:800;font-size:14px;line-height:1.5;border-radius:8px;padding:8px;margin-top:6px"; } }
           row.querySelector(".menu-price strong").textContent = yen(it.price);
           row.querySelector('[data-act="minus"]').addEventListener("click", function () { changeCount(it.id, -1); });
           row.querySelector('[data-act="plus"]').addEventListener("click", function () { changeCount(it.id, 1); });
@@ -888,7 +888,7 @@
             '<div class="set-head"><div>' +
             '<span class="set-name"></span><span class="off-badge"></span>' +
             '<span class="set-sub"></span>' +
-            '<span class="set-price"><s>' + yen(st.normal) + "</s><strong>" + yen(st.price) + "</strong></span>" +
+            '<span class="set-price"><span class="normal-price">通常価格 ' + yen(st.normal) + " →</span><strong>" + yen(st.price) + "</strong></span>" +
             "</div></div>";
           card.querySelector(".set-name").textContent = st.name;
           card.querySelector(".off-badge").textContent = st.off;
@@ -1194,7 +1194,7 @@
           SETS.forEach(function (st) {
             if (setSelected[st.id]) {
               html += "<tr><th>" + esc(st.name) + "</th><td>" +
-                "<s>" + yen(st.normal) + "</s>" + yen(st.price) + " × 1セット" +
+                "通常価格 " + yen(st.normal) + " → " + yen(st.price) + " × 1セット" +
                 " ＝ " + yen(st.price) + "</td></tr>";
             }
           });
@@ -1203,7 +1203,7 @@
           if (it.group === "water" || it.group === "bathopt") appendSetRows();
           if (counts[it.id] > 0) {
             html += "<tr><th>" + esc(it.name) + "</th><td>" +
-              (it.normal ? "<s>" + yen(it.normal) + "</s>" : "") + yen(it.price) + " × " + counts[it.id] + it.unit +
+              (it.normal ? "通常価格 " + yen(it.normal) + " → " : "") + yen(it.price) + " × " + counts[it.id] + it.unit +
               " ＝ " + yen(it.price * counts[it.id]) + "</td></tr>";
           }
         });

@@ -4,7 +4,7 @@ const SHOP = { name: "みっちゃん本舗", tel: "080-3531-5425" };
 const MENU = {
   aircon: { name: "エアコン", groups: [
     { title: "エアコン本体", items: [
-      { k: "wall",    name: "壁掛けエアコン",   price: 8800,  unit: "台", desc: "カバー・フィルター・本体内部の高圧洗浄・ドレンパン洗浄・簡易清掃" },
+      { k: "wall",    name: "壁掛けエアコン",   price: 8800,  regular: 11000,  unit: "台", desc: "カバー・フィルター・本体内部の高圧洗浄・ドレンパン洗浄・簡易清掃", note: "※エアコンクリーニングをご依頼のお客様には、トイレ清掃（便器内のみ限定・ウォシュレットは対象外）を無料で行います！" },
       { k: "ceiling", name: "天井埋込エアコン", price: 22000, unit: "台", desc: "天井に埋め込まれたタイプ" }
     ]},
     { title: "壁掛けに追加するもの", items: [
@@ -18,8 +18,8 @@ const MENU = {
     { title: "ハウスクリーニング", items: [
       { k: "bath",    name: "お風呂（浴室）",     price: 18700, regular: 19800, unit: "か所" },
       { k: "kitchen", name: "キッチン",           price: 17050, regular: 18700, unit: "か所" },
-      { k: "hood",    name: "レンジフード（換気扇）", price: 14850, regular: 16500, unit: "か所" },
-      { k: "furo",    name: "風呂釜洗浄",         price: 12100, unit: "か所", desc: "雑菌数値検査付き" },
+      { k: "hood",    name: "レンジフード（換気扇）", price: 15840, regular: 17600, unit: "か所" },
+      { k: "furo",    name: "浴槽追い焚き配管洗浄", price: 14850, regular: 16500, unit: "か所", desc: "雑菌数値検査付き" },
       { k: "toilet",  name: "トイレ",             price: 8800,  regular: 9900,  unit: "か所" },
       { k: "senmen",  name: "洗面所",             price: 7700,  regular: 8800,  unit: "か所" },
       { k: "akishitsu", name: "空室・職場の清掃", price: 0, check: true, desc: "料金はご相談のうえお知らせします" }

@@ -52,6 +52,8 @@
 .quick .p small{display:block;font-size:12px;color:var(--ink2)}
 .quick .p b{font-size:24px;color:var(--navy)}
 .quick .p b small{display:inline;font-size:12px;color:var(--ink2);font-weight:600}
+.quick .p .reg{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+.quick .p .reg .normal-price{font-weight:700;text-decoration:none}
 .quick a{flex:none;width:auto;padding:12px 18px;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
 .tags span{font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -66,7 +68,7 @@
 .camp .card{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;margin-top:10px}
 .camp .card .nm{font-weight:800;font-size:15px;color:var(--navy)}
 .camp .card .reg{font-size:13px;color:var(--ink2);margin-top:4px}
-.camp .card .reg s{font-weight:700}
+.camp .card .reg .normal-price{font-weight:700;text-decoration:none}
 .camp .card .off{display:inline-block;background:#c0392b;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .camp .card .sale{font-size:30px;font-weight:900;color:#c0392b;line-height:1.15;margin-top:2px}
 .camp .card .sale small{font-size:12px;font-weight:700}
@@ -94,6 +96,7 @@
 .pgrid a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;background:#fff;min-width:0}
 .pgrid a.wide{grid-column:1/-1}
 .pgrid .n{font-weight:700;font-size:14px;line-height:1.4}
+.pgrid .free-note{display:block;background:#fff3cd;border:2px solid #e67e22;color:#c0392b;font-weight:800;font-size:13px;line-height:1.5;border-radius:8px;padding:8px;margin-top:6px}
 .pgrid .d{font-size:11px;color:var(--ink2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pgrid .p{margin-top:auto;padding-top:6px;font-weight:800;font-size:17px;color:var(--navy)}
 .pgrid .p small{font-size:11px;color:var(--ink2);font-weight:600}
@@ -183,7 +186,7 @@ dl.info dd{margin:0}
   </section>
 
   <div class="quick">
-    <div class="p"><small>壁掛けエアコン 1台</small><b>¥8,800<small>（税込）</small></b></div>
+    <div class="p"><small>壁掛けエアコン 1台</small><span class="reg">通常価格 <span class="normal-price">¥11,000</span> →</span><b>¥8,800<small>（税込）</small></b></div>
     <a class="btn" href="#price">料金を見る</a>
   </div>
   <div class="tags"><span>追加料金なし</span><span>出張費無料</span><span>作業はすべて自社</span><span>クレジットカードOK</span></div>
@@ -195,16 +198,16 @@ dl.info dd{margin:0}
       <p class="sub">セットで頼むとお得です。押すと予約に進めます。</p>
       <a class="card" href="yoyaku.html">
         <div class="nm">キッチン・レンジフードセット</div>
-        <div class="reg">通常価格 <s>35,200円</s>（税込）<span class="off">16%OFF</span></div>
+        <div class="reg">通常価格 <span class="normal-price">¥36,300</span>（税込）→<span class="off">18%OFF</span></div>
         <div class="sale">29,700円<small>（税込）</small></div>
         <div class="go">このセットで予約する ＞</div>
       </a>
       <a class="card" href="yoyaku.html">
         <div class="nm">浴室・洗面台・トイレセット</div>
-        <div class="reg">通常価格 <s>37,400円</s>（税込）<span class="off">12%OFF</span></div>
+        <div class="reg">通常価格 <span class="normal-price">¥37,400</span>（税込）→<span class="off">12%OFF</span></div>
         <div class="sale">33,000円<small>（税込）</small></div>
         <div class="go">このセットで予約する ＞</div>
-        <p class="opt">※浴室鏡水垢除去、エプロン内部洗浄、浴室乾燥機分解、風呂釜洗浄は別料金オプションになります。</p>
+        <p class="opt">※浴室鏡水垢除去、エプロン内部洗浄、浴室乾燥機分解、浴槽追い焚き配管洗浄は別料金オプションになります。</p>
       </a>
     </div>
   </section>
@@ -335,7 +338,7 @@ dl.info dd{margin:0}
   <p class="foot">© みっちゃん本舗</p>
 
   <div class="cta">
-    <div class="sum"><small>壁掛けエアコン 1台</small><b>¥8,800</b></div>
+    <div class="sum"><small>壁掛け 1台 通常価格 ¥11,000 →</small><b>¥8,800</b></div>
     <a class="btn" href="yoyaku.html">ネットで予約する</a>
   </div>
 </div>
@@ -347,7 +350,7 @@ dl.info dd{margin:0}
   <span class="muted">8:00〜18:00（日曜休み）</span>
 </aside>
 
-<script src="menu.js?v=9"></script>
+<script src="menu.js?v=14"></script>
 <script>
 // before / after を指でずらして比べる
 function slider(box){
@@ -398,8 +401,8 @@ const CASES = [
     div.className = "pane"; div.dataset.cat = cat; div.hidden = i > 0;
     div.innerHTML = c.groups.map(g => '<p class="pgroup">' + g.title + '</p><div class="pgrid">' + g.items.map((it, n) =>
       '<a href="yoyaku.html?add=' + it.k + '"' + (n === g.items.length - 1 && g.items.length % 2 ? ' class="wide"' : '') + '><span class="n">' + it.name + '</span>'
-      + (it.desc ? '<span class="d">' + it.desc + '</span>' : '')
-      + '<span class="p">' + (it.check ? "ご相談" : (it.regular ? '<s style="color:#8a97a8;font-weight:400;font-size:.82em">' + yen(it.regular) + '</s> ' : "") + (it.add ? "＋" : "") + yen(it.price) + '<small> / ' + it.unit + '</small>') + '</span>'
+      + (it.desc ? '<span class="d">' + it.desc + '</span>' : '') + (it.note ? '<span class="free-note">' + it.note + '</span>' : '')
+      + '<span class="p">' + (it.check ? "ご相談" : (it.regular ? '<span style="display:block;color:#8a97a8;font-weight:600;font-size:.72em">通常価格 ' + yen(it.regular) + ' →</span>' : "") + (it.add ? "＋" : "") + yen(it.price) + '<small> / ' + it.unit + '</small>') + '</span>'
       + '<span class="go">このメニューで予約 →</span></a>').join("") + '</div>').join("");
     lists.appendChild(div);
   });
