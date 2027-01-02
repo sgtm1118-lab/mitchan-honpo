@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preload" as="image" href="assets/img-01-ee6342146258.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img-02-dbc618b5442c.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img-03-202a2762a15d.jpg" fetchpriority="high">
+<title>エアコンクリーニング・ハウスクリーニングみっちゃん本舗 ボランタリーチェーン募集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --surface2:#eaf1f5;
+  --ink:#13222e; --muted:#54687a; --line:#d7e2ea;
+  --navy:#0e2a3f; --navy2:#123a56; --aqua:#0e8fa3; --aqua-soft:#e0f2f5;
+  --gold:#c08a2d; --gold-soft:#faf0dd; --danger:#b23a2e; --danger-soft:#fbeae7;
+  --ok:#1c7a4d; --ok-soft:#e4f3ea;
+  --shadow:0 10px 30px rgba(14,42,63,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b141c; --surface:#12202d; --surface2:#182b3b;
+    --ink:#e8f0f5; --muted:#9db2c2; --line:#243a4c;
+    --navy:#0a1f30; --navy2:#10304a; --aqua:#2bb3c7; --aqua-soft:#12333d;
+    --gold:#d9a44a; --gold-soft:#2e2412; --danger:#e07a6d; --danger-soft:#331b17;
+    --ok:#4cc38a; --ok-soft:#12301f;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.4;margin:0}
+p{margin:0}
+a{color:var(--aqua)}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+/* bar */
+.draft-bar{position:sticky;top:0;z-index:50;background:var(--gold);color:#1d1403;text-align:center;
+  font-weight:900;font-size:.92rem;padding:9px 16px;letter-spacing:.04em}
+.draft-bar small{display:block;font-weight:500;font-size:.78rem;letter-spacing:0}
+
+/* ヒーロー */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,#155e75 130%);color:#eef6fa;padding:56px 0 48px}
+.hero .kicker{color:#8fd3de;font-weight:700;font-size:.95rem;letter-spacing:.1em;line-height:1.7;margin-bottom:14px}
+.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);font-weight:900}
+.hero h1 .accent{color:#ffd98a}
+.hero .lead{margin-top:18px;font-size:1.05rem;color:#cfe2ec;max-width:640px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-points span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.92rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 26px;
+  font-weight:900;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font-size:1rem}
+.btn-primary{background:#ffd98a;color:#2a1d04}
+.btn-primary:hover{background:#ffcf6e}
+.btn-ghost{background:transparent;color:#eef6fa;border-color:rgba(255,255,255,.45)}
+.btn-aqua{background:var(--aqua);color:#fff;width:100%}
+.btn-aqua:hover{filter:brightness(1.08)}
+.hero-note{margin-top:16px;font-size:.86rem;color:#a9c4d4}
+.hero-photos{margin:30px 0 0}
+.hero-photos .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero-photos img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+.hero-photos figcaption{margin-top:10px;font-size:.84rem;color:#a9c4d4}
+
+/* 写真（ビフォーアフター等） */
+.chapter img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba-item{position:relative;margin:0}
+.ba-item img{width:100%;display:block;aspect-ratio:4/3.4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.ba-item .ba-tag{position:absolute;left:10px;top:10px;background:rgba(14,42,63,.82);color:#fff;font-weight:900;
+  font-size:.78rem;border-radius:999px;padding:3px 12px;letter-spacing:.08em}
+.ba-item.after .ba-tag{background:var(--aqua)}
+.ba-title{font-weight:900;margin-bottom:10px}
+.ba-caption{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.ba-single{max-width:560px;margin:0 auto}
+.consult-photo{width:100%;display:block;aspect-ratio:21/8;object-fit:cover;object-position:center 42%;border-radius:14px;margin-bottom:20px}
+@media (max-width:720px){
+  .ba-grid{grid-template-columns:1fr}
+  .hero-photos .row{gap:8px}
+  .hero-photos img{aspect-ratio:1/1}
+  .consult-photo{aspect-ratio:16/8}
+}
+
+/* セクション共通 */
+section{padding:52px 0 8px}
+.sec-head{margin-bottom:24px}
+.sec-num{display:inline-block;background:var(--aqua-soft);color:var(--aqua);font-weight:900;font-size:.8rem;
+  border-radius:999px;padding:3px 14px;letter-spacing:.1em;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.45rem,4.5vw,2rem);font-weight:900}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.card + .card{margin-top:18px}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+.muted{color:var(--muted)}
+strong.hl{color:var(--aqua)}
+
+/* 仕組み図 */
+.vs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+.vs div{background:var(--surface2);border-radius:14px;padding:18px}
+.vs div.ours{background:var(--aqua-soft);outline:2px solid var(--aqua)}
+.vs h4{margin:0 0 8px;font-size:.98rem}
+.vs p{font-size:.9rem;color:var(--muted)}
+.vs div.ours p{color:var(--ink)}
+
+/* 3章 */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.chapter .ch{font-family:"Noto Serif JP",serif;color:var(--gold);font-weight:900;font-size:.9rem;letter-spacing:.2em}
+.chapter h3{margin:8px 0 10px;font-size:1.2rem}
+.chapter p{font-size:.94rem;color:var(--muted)}
+.chapter .tag{display:inline-block;margin-top:14px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:.82rem;border-radius:8px;padding:4px 10px}
+
+/* 実績 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--navy);color:#eef6fa;border-radius:16px;padding:22px 16px;text-align:center}
+.stat .num{font-family:"Noto Serif JP",serif;font-size:1.9rem;font-weight:900;color:#ffd98a;line-height:1.2}
+.stat .lbl{font-size:.82rem;color:#b9d2e0;margin-top:6px;line-height:1.5}
+.story{font-size:1.02rem}
+.story p + p{margin-top:14px}
+.quote{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 14px 14px 0;padding:18px 22px;margin-top:20px;font-family:"Noto Serif JP",serif;font-weight:700}
+
+/* 代表紹介 */
+.profile{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+.profile-photos figure{margin:0}
+.profile-photos img{width:100%;display:block;border-radius:16px;object-fit:cover}
+.profile-photos .portrait{aspect-ratio:4/4.4;object-position:center 18%}
+.profile-photos .work{aspect-ratio:4/3;object-position:center 30%;margin-top:14px}
+.profile-photos figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;text-align:center}
+.profile-name{font-size:1.9rem;font-weight:900}
+.profile-name small{font-size:.95rem;color:var(--muted);font-weight:700;margin-left:10px}
+.title-list{list-style:none;margin:14px 0 0;padding:0}
+.title-list li{padding:7px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.title-list li:last-child{border-bottom:none}
+.title-list .advisor{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1.5px solid var(--gold);
+  border-radius:10px;padding:6px 14px;font-weight:900;line-height:1.5}
+.profile-body{margin-top:16px}
+.profile-body p + p{margin-top:12px}
+.award{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.award img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+.award .award-date{color:var(--gold);font-weight:900;letter-spacing:.06em}
+.award h3{font-size:1.3rem;margin:6px 0 10px}
+.profile-checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.profile-checks li{background:var(--surface2);border-radius:12px;padding:12px 16px 12px 40px;position:relative;font-weight:700;line-height:1.6}
+.profile-checks li::before{content:"✓";position:absolute;left:16px;color:var(--aqua);font-weight:900}
+.timeline{margin:22px 0 0;padding:0;list-style:none}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.timeline .year{font-family:"Noto Serif JP",serif;font-weight:900;color:var(--aqua);font-size:1.05rem}
+.timeline p{color:var(--muted)}
+.timeline strong{color:var(--ink)}
+@media (max-width:720px){.timeline li{grid-template-columns:72px 1fr;gap:10px}}
+.clients{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.clients li{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:.94rem}
+
+/* 条件表 */
+.price-hero{max-width:660px;margin:0 auto 18px}
+.price-box{background:var(--surface);border:2px solid var(--aqua);border-radius:18px;padding:26px;text-align:center;box-shadow:var(--shadow)}
+.price-box.sub{border-color:var(--line)}
+.price-box .when{font-weight:900;color:var(--aqua);letter-spacing:.08em}
+.price-box.sub .when{color:var(--muted)}
+.price-box .amount{font-family:"Noto Serif JP",serif;font-size:2.5rem;font-weight:900;line-height:1.25}
+.price-box .amount small{font-size:1rem;font-weight:700}
+.price-box .note{color:var(--muted);font-size:.88rem}
+.campaign-badge{display:inline-block;background:var(--gold);color:#1d1403;font-weight:900;border-radius:999px;padding:6px 18px;margin:10px 0 14px;line-height:1.5}
+.price-normal{font-size:1.05rem;color:var(--muted);font-weight:700}
+.price-normal s{font-family:"Noto Serif JP",serif;font-size:1.35rem}
+.price-after-label{font-weight:900;color:var(--danger);letter-spacing:.08em;margin-top:8px}
+.price-box .amount.campaign{color:var(--danger)}
+.contract-note{margin-top:14px;background:var(--gold-soft);border-radius:12px;padding:14px 18px;font-weight:700;line-height:1.7}
+.contract-note strong{color:var(--gold)}
+.fee-includes{margin-top:20px;background:var(--aqua-soft);border-radius:14px;padding:20px 22px;text-align:left}
+.fee-includes-title{font-weight:900;color:var(--aqua);font-size:1.02rem;margin-bottom:12px;text-align:center}
+.fee-includes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.fee-includes li{padding-left:26px;position:relative;line-height:1.55}
+.fee-includes li::before{content:"✓";position:absolute;left:2px;color:var(--aqua);font-weight:900}
+.fee-includes li strong{display:block}
+.fee-includes li span{color:var(--muted);font-size:.86rem}
+.fee-includes-note{margin-top:14px;font-size:.9rem;text-align:center}
+.fee-includes-note strong{color:var(--aqua)}
+table.terms{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.terms th,table.terms td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+table.terms tr:last-child th,table.terms tr:last-child td{border-bottom:none}
+table.terms th{width:34%;background:var(--surface2);font-weight:700;white-space:nowrap}
+.royalty{display:flex;gap:16px;align-items:center;background:var(--ok-soft);border-radius:16px;padding:20px 24px;margin-bottom:18px}
+.royalty .big{font-family:"Noto Serif JP",serif;font-size:1.6rem;font-weight:900;color:var(--ok);white-space:nowrap}
+
+/* 試算 */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.calc-row{margin-bottom:20px}
+.calc-row label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.calc-row output{font-family:"Noto Serif JP",serif;font-size:1.15rem;color:var(--aqua)}
+input[type="range"]{width:100%;accent-color:var(--aqua);height:36px}
+.calc-result{background:var(--navy);color:#eef6fa;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
+.calc-result .sales{font-family:"Noto Serif JP",serif;font-size:2rem;font-weight:900;color:#ffd98a}
+.calc-result .after{color:#b9d2e0;font-size:.95rem}
+.disclaimer{margin-top:14px;font-size:.86rem;color:var(--danger);font-weight:700}
+
+/* 向いている/いない */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fit-col{border-radius:18px;padding:26px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.fit-col.good{border-top:6px solid var(--ok)}
+.fit-col.bad{border-top:6px solid var(--danger)}
+.fit-col h3{margin-bottom:14px}
+.fit-col ul{margin:0;padding:0;list-style:none}
+.fit-col li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:.96rem}
+.fit-col li:last-child{border-bottom:none}
+.fit-col li::before{position:absolute;left:2px;top:9px;font-weight:900}
+.fit-col.good li::before{content:"✓";color:var(--ok)}
+.fit-col.bad li::before{content:"✕";color:var(--danger)}
+
+/* 提供・品質リスト */
+.checklist{margin:0;padding:0;list-style:none}
+.checklist li{padding:8px 0 8px 30px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:2px;color:var(--aqua);font-weight:900}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* 流れ */
+.steps{counter-reset:step;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:step;position:relative;padding:14px 0 14px 58px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(step);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--aqua);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.92rem}
+
+/* フォーム */
+form .field{margin-bottom:18px}
+form label{display:block;font-weight:700;margin-bottom:6px}
+form label .req{color:var(--danger);font-size:.82rem;margin-left:6px}
+form input[type="text"],form input[type="email"],form input[type="tel"],form select,form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;background:var(--bg);color:var(--ink);min-height:48px}
+form .field .hint{color:var(--muted);font-size:.86rem;margin-top:4px}
+.btn-aqua:disabled{opacity:.6;cursor:wait}
+form textarea{min-height:110px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--aqua);border-color:transparent}
+.radio-row{display:flex;flex-wrap:wrap;gap:10px}
+.radio-row label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;
+  padding:10px 18px;cursor:pointer;font-weight:500;margin:0;min-height:44px;background:var(--bg)}
+.radio-row input{accent-color:var(--aqua);width:18px;height:18px}
+.form-note{background:var(--gold-soft);border-radius:12px;padding:14px 18px;font-size:.9rem;margin-bottom:20px}
+.result{display:none;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:16px;padding:28px 24px;margin-top:20px;text-align:center}
+.result.show{display:block}
+.result .done-mark{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.7rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.result h3{color:var(--ok);margin-bottom:8px;font-size:1.3rem}
+.result p{color:var(--ink)}
+.result .btn-again{margin-top:18px;background:transparent;color:var(--ok);border:1.5px solid var(--ok);
+  border-radius:12px;padding:11px 24px;font-weight:900;cursor:pointer;min-height:48px}
+.send-error{display:none;background:var(--danger-soft);border:1.5px solid var(--danger);border-radius:14px;
+  padding:16px 20px;margin-top:16px;color:var(--danger);font-weight:700}
+.send-error.show{display:block}
+.error{display:none;color:var(--danger);font-weight:700;margin-bottom:14px}
+.error.show{display:block}
+.privacy-note{margin-top:14px;color:var(--muted);font-size:.86rem;text-align:center}
+
+/* 問い合わせ・フッター */
+.contact{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#eef6fa;border-radius:20px;padding:34px 28px;text-align:center}
+.contact h3{font-size:1.4rem;margin-bottom:10px}
+.contact p{color:#cfe2ec;max-width:560px;margin:0 auto}
+.handle{display:inline-block;margin-top:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:10px 24px;font-weight:900;font-size:1.05rem}
+footer{padding:44px 0 56px;color:var(--muted);font-size:.86rem;text-align:center}
+footer p + p{margin-top:6px}
+
+@media (max-width:720px){
+  .vs,.chapters,.fit,.two-col,.price-hero,.profile,.award{grid-template-columns:1fr}
+  .profile-photos{max-width:340px;margin:0 auto;width:100%}
+  .profile-name{font-size:1.6rem}
+  .profile-name small{display:block;margin:2px 0 0}
+  .stats{grid-template-columns:1fr 1fr}
+  table.terms th{width:38%;white-space:normal;padding:13px 14px}
+  table.terms td{padding:13px 14px}
+  .royalty{flex-direction:column;align-items:flex-start;gap:4px}
+  .fee-includes ul{grid-template-columns:1fr}
+  .card,.calc,.fit-col{padding:20px}
+  section{padding-top:42px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">エアコンクリーニング・ハウスクリーニング<br>みっちゃん本舗 ボランタリーチェーン募集</p>
+    <h1>技術を学んだ先に、<br><span class="accent">「自分の店」</span>を持つ<br>という選択肢を。</h1>
+    <p class="lead">技術研修を受けた独立事業者が、「エアコンクリーニング・ハウスクリーニングみっちゃん本舗」の看板で自分の店として運営する仕組みです。雇用でも、フランチャイズでもない。技術と看板を共有する、独立店の連鎖です。</p>
+    <div class="hero-points">
+      <span>加盟金 0円</span>
+      <span>ロイヤリティ 0円</span>
+      <span>月会費 55,000円（税込）・一律</span>
+      <span>集客ホームページ・顧客台帳・メール受注システム込み</span>
+      <span>最初の1店舗から募集</span>
+      <span>技術研修の受講が加入条件</span>
+      <span>2027年1月〜3月限定 加盟割引キャンペーン：開業技術研修費用 880,000円 → 660,000円（税込）</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#consult">無料個別相談を申し込む</a>
+      <a class="btn btn-ghost" href="#terms">月会費・条件を見る</a>
+    </div>
+    <p class="hero-note">対象は、清掃業の同業者や、これから独立を検討している方です。技術と人柄を面談で確認したうえで募集します。エリアは京都・九州・神奈川など、面談で相談いたします。</p>
+    <figure class="hero-photos">
+      <div class="row">
+        <img src="assets/img-04-4991ef99fa91.jpg" alt="ペットボトルが映り込むほど鏡面に仕上がったステンレスシンク">
+        <img src="assets/img-05-44a52771ea72.jpg" alt="研磨で水垢とくすみが取れ、光沢が戻った最高級鋳物ホーロー浴槽のフチと金具まわり">
+        <img src="assets/img-06-caf70c8fd5c3.jpg" alt="天井の明かりが映る鏡面仕上げのステンレスシンク" loading="lazy">
+      </div>
+      <figcaption>開業技術研修で身につける、再生研磨の仕上がり例です。</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 看板と仕組み -->
+  <section id="system">
+    <div class="sec-head">
+      <span class="sec-num">01　看板と仕組み</span>
+      <h2>ボランタリーチェーンとは</h2>
+      <p>独立した店主同士が、任意で連鎖（チェーン）をつくる仕組みです。各店は独立した事業者で、売上はすべて自分のものになります。</p>
+    </div>
+    <div class="card">
+      <div class="vs">
+        <div>
+          <h4>雇用</h4>
+          <p>会社に雇われて働く。売上は会社のもの。働き方は会社が決める。</p>
+        </div>
+        <div>
+          <h4>フランチャイズ</h4>
+          <p>本部の指示で運営し、売上に応じたロイヤリティを払う。</p>
+        </div>
+        <div class="ours">
+          <h4>エアコンクリーニング・ハウスクリーニングみっちゃん本舗 VC</h4>
+          <p><strong>自分の店として運営し、売上は全額自分のもの。</strong>本部は屋号・技術研修・集客の型(ホームページ・メール受注システム・顧客台帳自動転記)を担当します。仕事を「流す」のではなく、各店が自分の店として集客します。</p>
+        </div>
+      </div>
+    </div>
+    <div class="chapters" style="margin-top:16px">
+      <div class="chapter">
+        <img src="assets/img-07-8db478104719.jpg" alt="技術研修でステンレスシンクを鏡面仕上げに研磨している様子" style="object-position:center 18%" loading="lazy">
+        <span class="ch">第1章</span>
+        <h3>技術を学ぶ</h3>
+        <p>本部の技術研修で、技術と考え方を身につけます。エアコンの分解洗浄から、浴室の水垢（シリカ）除去、ステンレスシンクの再生研磨まで。「なぜその洗剤を選ぶのか」という素材判断の基準ごとお伝えします。</p>
+        <span class="tag">技術研修の受講が加入条件です</span>
+      </div>
+      <div class="chapter">
+        <img src="assets/img-08-4dcbf8f595c0.jpg" alt="壁掛けエアコンを分解し、熱交換器を洗浄・点検している様子" style="object-position:center 28%" loading="lazy">
+        <span class="ch">第2章</span>
+        <h3>看板を任される</h3>
+        <p>「エアコンクリーニング・ハウスクリーニングみっちゃん本舗 ◯◯店」として屋号をお預けします。開店準備として、Googleビジネスプロフィール、集客ホームページ、顧客台帳、メール受注システムの仕組みを本部が構築します。宮崎中央店で実証した「型」です。</p>
+        <span class="tag">集客の仕組み一式は月会費に含まれます</span>
+      </div>
+      <div class="chapter">
+        <img src="assets/img-09-bcfb7daa9043.jpg" alt="半分だけ再生研磨して鏡面になったステンレスシンク" style="object-position:center 38%" loading="lazy">
+        <span class="ch">第3章</span>
+        <h3>自分の店として運営する</h3>
+        <p>集客、予約の受付、日程調整、お客様対応、施工。運営はすべて店主の裁量です。本部は技術相談に乗り、品質確認を通じて看板を一緒に守ります。</p>
+        <span class="tag">毎月1回のZoom面談付き</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 中央店実績 -->
+  <section id="record">
+    <div class="sec-head">
+      <span class="sec-num">02　中央店の実績</span>
+      <h2>一つの店の話をさせてください</h2>
+    </div>
+    <div class="card story">
+      <p>宮崎に「みっちゃん本舗宮崎中央店」という店があります。店主は、私（橋口 淳）の技術を受け継いだ清掃職人です。私のもとで技術を磨き、「エアコンクリーニング・ハウスクリーニングみっちゃん本舗」の看板を任され、自分の店として運営しています。</p>
+      <p>予約の受付も、日程調整も、施工も、売上の管理も、すべて店主自身が行っています。本部が用意したのは、技術と、ホームページと予約の仕組みという「型」だけです。</p>
+      <div class="quote">その店は今、Googleクチコミ★5.0（75件、2026年4月〜12月現在）の店になりました。次は、同じ道を歩む仲間を、最初の1店舗から募集します。</div>
+    </div>
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><div class="num">★5.0</div><div class="lbl">宮崎本店<br>Googleクチコミ87件</div></div>
+      <div class="stat"><div class="num">18年</div><div class="lbl">代表・橋口 淳<br>業界歴</div></div>
+      <div class="stat"><div class="num">約500店舗</div><div class="lbl">元大手フランチャイズ公式研修講師・<br>上級技術アドバイザーとして<br>全国へ技術指導</div></div>
+      <div class="stat"><div class="num">約30名</div><div class="lbl">プロ向け技術研修の受講者<br>（2025年〜2026年現在）</div></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>看板の技術は、この仕上がりです</h3>
+      <p class="muted" style="margin-bottom:18px">加盟店がお客様にお渡しするのは、この水準の仕上がりです。技術研修では、ここまで仕上げられる技術と考え方をお伝えします。</p>
+      <div class="ba-grid">
+        <div>
+          <p class="ba-title">浴室ガラス扉の水垢（シリカ）除去</p>
+          <div class="ba-pair">
+            <figure class="ba-item"><img src="assets/img-10-6adb7d590f6d.jpg" alt="水垢で白く曇った浴室のガラス扉（作業前）" loading="lazy"><span class="ba-tag">作業前</span></figure>
+            <figure class="ba-item after"><img src="assets/img-11-bf20d40fa5ef.jpg" alt="研磨で水垢が取れ、透明に戻った浴室のガラス扉（作業後）" loading="lazy"><span class="ba-tag">作業後</span></figure>
+          </div>
+        </div>
+        <div>
+          <p class="ba-title">浴室床タイルの水垢除去</p>
+          <div class="ba-pair">
+            <figure class="ba-item"><img src="assets/img-12-3d4241320f83.jpg" alt="水垢で白くまだらになった浴室床タイル（作業前）" loading="lazy"><span class="ba-tag">作業前</span></figure>
+            <figure class="ba-item after"><img src="assets/img-13-d2211be81594.jpg" alt="研磨で水垢が取れ、色とツヤが戻った浴室床タイル（作業後）" loading="lazy"><span class="ba-tag">作業後</span></figure>
+          </div>
+        </div>
+      </div>
+      <p class="ba-caption">写真は本部の技術研修ページに掲載している施工例です。</p>
+    </div>
+  </section>
+
+  <!-- 3 代表紹介 -->
+  <section id="profile">
+    <div class="sec-head">
+      <span class="sec-num">03　代表紹介</span>
+      <h2>看板を預けるのは、この人です</h2>
+      <p>VCは「この人と組むか」を決める話です。代表の経歴を、そのままお見せします。</p>
+    </div>
+    <div class="card">
+      <div class="profile">
+        <div class="profile-photos">
+          <figure>
+            <img class="portrait" src="assets/img-14-9ab846548ffc.jpg" alt="エアコンクリーニング・ハウスクリーニングみっちゃん本舗 代表 橋口淳">
+            <figcaption>代表　橋口 淳</figcaption>
+          </figure>
+          <img class="work" src="assets/img-15-cef35dde2f4e.jpg" alt="エアコンの分解洗浄作業をする橋口淳の後ろ姿">
+        </div>
+        <div>
+          <h3 class="profile-name">橋口 淳<small>はしぐち じゅん</small></h3>
+          <ul class="title-list">
+            <li>エアコンクリーニング・ハウスクリーニングみっちゃん本舗　代表</li>
+            <li>株式会社ジェイアンドエム<br>代表取締役</li>
+            <li><span class="advisor">現在は【ありがとうエアコンクリーニング専門店 最高技術顧問】に就任</span></li>
+          </ul>
+          <div class="profile-body">
+            <p><strong>業界歴18年。</strong>元大手フランチャイズ公式研修講師・上級技術アドバイザーとして、全国約500店舗へ技術指導を行ってきました。</p>
+            <p>教えるのは、現場を知らない講師ではありません。今も現場に立つ立場から、お客様に伝わる仕上がりの作り方をお渡しします。</p>
+            <p><strong class="hl">現在は【ありがとうエアコンクリーニング専門店 最高技術顧問】に就任</strong>し、技術指導の立場でも活動しています。</p>
+            <ul class="profile-checks">
+              <li>公式研修講師として、全国約500店舗へ技術指導</li>
+              <li>現在の研修は、2025年〜2026年現在まで約30名が受講しています</li>
+            </ul>
+            <ol class="timeline">
+              <li><span class="year">2009</span><p>宮崎で開業。最初の約3年間、<strong>技術不足に苦しみ</strong>、誰にも教われない中で独自の技法を身につける決意をする。</p></li>
+              <li><span class="year">2014〜</span><p>洗剤・機材の使用方法を確立し、<strong>現場で使える技術として体系化</strong>。</p></li>
+              <li><span class="year">2018〜</span><p>元大手フランチャイズ公式研修講師・上級技術アドバイザーとして、<strong>全国約500店舗へ技術指導</strong>。洗剤・機材開発にも従事。</p></li>
+              <li><span class="year">2025</span><p>大東建託パートナーズ株式会社より品質の部で表彰。入居者アンケートにて<strong>宮崎県第一位</strong>の評価（2025年11月）。</p></li>
+            </ol>
+            <div class="quote">「技術向上＝顧客満足＝リピーター＝売上アップ」。一生物の技術を、困っている同業者へ広めることが私の使命です。</div>
+            <p style="margin-top:16px">技術を学んで終わりではなく、学んだ技術で「自分の店」を持つところまで、一緒に進む仲間を募集します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="award">
+        <img src="assets/img-16-a0fde1221304.jpg" alt="大東建託パートナーズ株式会社からの表彰状（品質の部）">
+        <div>
+          <p class="award-date">表彰と主な取引先</p>
+          <h3>大東建託パートナーズ株式会社<br>品質の部 表彰・宮崎県第一位</h3>
+          <p class="muted">2025年11月、品質の部にて表彰される。（入居者様より、ハウスクリーニング満足度調査結果が宮崎県第一位）</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>主な取引先</h3>
+      <ul class="clients">
+        <li>宮崎大学生活協同組合</li>
+        <li>大東建託パートナーズ株式会社</li>
+        <li>生活協同組合コープ宮崎</li>
+        <li>日本郵便株式会社</li>
+        <li>株式会社穴吹コミュニティ</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 月会費・条件 -->
+  <section id="terms">
+    <div class="sec-head">
+      <span class="sec-num">04　月会費・条件</span>
+      <h2>費用は、最初から全部お見せします</h2>
+      <p>価格を隠して面談に呼び込むことはしません。かかる費用はこのページに明示します。ご不明な点は面談でご確認ください。</p>
+    </div>
+
+    <div class="royalty">
+      <span class="big">加盟金 0円・ロイヤリティ 0円</span>
+      <p>売上歩合はありません。売上は全額、会員のものです。売上からの支出は月会費と経費のみです。</p>
+    </div>
+
+    <div class="price-hero">
+      <div class="price-box">
+        <p class="when">月会費（年数にかかわらず一律）</p>
+        <p class="amount">55,000<small>円（税込）／月</small></p>
+        <p class="contract-note">契約は<strong>2年毎の更新</strong>です。<br><strong>2年目以降は自動更新</strong>となります。</p>
+        <div class="fee-includes">
+          <p class="fee-includes-title">この月会費に含まれるもの</p>
+          <ul>
+            <li><strong>集客ホームページ</strong><span>お客様に見つけてもらうための店舗ページ</span></li>
+            <li><strong>顧客台帳</strong><span>お客様情報と予約履歴の管理</span></li>
+            <li><strong>メール受注システム</strong><span>予約フォームからの受注と通知</span></li>
+            <li><strong>システムメンテナンス</strong><span>上記システムの保守・更新費用</span></li>
+          </ul>
+          <p class="fee-includes-note"><strong>システムのメンテナンス費用も月会費に含まれます。</strong>別途の保守費用はかかりません。毎月1回のZoom面談も含み、技術相談・品質確認を継続します。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-hero">
+      <div class="price-box sub">
+        <p class="when">開業技術研修費用（初期費用）</p>
+        <p class="note" style="margin-top:8px;color:var(--ink);font-size:1rem"><strong>初期費用は開業技術研修費用のみです。</strong></p>
+        <p><span class="campaign-badge">2027年1月〜3月限定<br>加盟割引キャンペーン</span></p>
+        <p class="price-normal">通常価格 880,000円（税込）</p>
+        <p class="price-after-label">割引後価格</p>
+        <p class="amount campaign">660,000<small>円（税込）</small></p>
+        <p class="note">みっちゃん本舗の開業技術研修は、以下の内容をすべて含みます。通常価格は<strong>880,000円（税込）</strong>、2027年1月〜3月限定の加盟割引キャンペーン期間中は<strong>660,000円（税込）</strong>です。</p>
+        <div class="fee-includes">
+          <p class="fee-includes-title">開業技術研修費用に含まれるもの</p>
+          <ul>
+            <li><strong>キッチン</strong><span>キッチンクリーニング研修</span></li>
+            <li><strong>レンジフード</strong><span>レンジフードクリーニング研修</span></li>
+            <li><strong>浴室</strong><span>浴室クリーニング研修</span></li>
+            <li><strong>洗面台</strong><span>洗面台クリーニング研修</span></li>
+            <li><strong>トイレ</strong><span>トイレクリーニング研修</span></li>
+            <li><strong>エアコン分解</strong><span>エアコン分解クリーニング研修</span></li>
+            <li><strong>ホームページ</strong><span>集客ホームページ</span></li>
+            <li><strong>メール受注システム</strong><span>予約フォームからの受注と通知</span></li>
+            <li><strong>顧客台帳自動転記システム</strong><span>お客様情報を顧客台帳へ自動転記</span></li>
+            <li><strong>WEBシステムメンテナンス費</strong><span>WEBシステムの保守・更新費用</span></li>
+          </ul>
+        </div>
+        <p class="note" style="margin-top:16px">通常価格880,000円（税込）のお支払い：<strong>現金 220,000円</strong> ＋ 残り <strong>660,000円はクレジットカード決済（分割払い可）</strong><br>キャンペーン価格660,000円（税込）のお支払い方法は、面談でご確認ください。</p>
+        <div class="ba-single" style="margin-top:22px;text-align:left">
+          <p class="ba-title">開業技術研修で身につける仕上がり例：ホーロー壁面の水垢除去</p>
+          <div class="ba-pair">
+            <figure class="ba-item"><img src="assets/img-17-69972cf297cf.jpg" alt="水垢がこびりつき、ざらついて曇ったタカラスタンダードホーロー壁面（作業前）" loading="lazy"><span class="ba-tag">作業前</span></figure>
+            <figure class="ba-item after"><img src="assets/img-18-7e2705e21ff9.jpg" alt="研磨で水垢が取れ、撮影者の姿が映るほどツヤが戻ったタカラスタンダードホーロー壁面（作業後）" loading="lazy"><span class="ba-tag">作業後</span></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="terms">
+      <tr><th>契約形態</th><td>ボランタリーチェーン加盟契約（独立事業者同士の契約です）</td></tr>
+      <tr><th>売上歩合</th><td><strong>なし</strong>。売上は全額、会員のものです</td></tr>
+      <tr><th>開業技術研修費用</th><td>通常価格 <strong>880,000円（税込）</strong>。<strong>2027年1月〜3月限定 加盟割引キャンペーン</strong>の割引後価格は <strong>660,000円（税込）</strong>です。キッチン、レンジフード、浴室、洗面台、トイレ、エアコン分解の研修に加え、ホームページ、メール受注システム、顧客台帳自動転記システム、WEBシステムメンテナンス費を含みます。通常価格のお支払いは<strong>現金 220,000円＋残り 660,000円はクレジットカード決済（分割払い可）</strong>です</td></tr>
+      <tr><th>月会費</th><td><strong>55,000円（税込）／月</strong>（年数にかかわらず一律）。契約は<strong>2年毎の更新</strong>で、<strong>2年目以降は自動更新</strong>となります</td></tr>
+      <tr><th>月会費に含むもの</th><td><strong>集客ホームページ、顧客台帳、メール受注システム、システムメンテナンス費用</strong>（別途の保守費用はかかりません）。毎月1回のZoom面談も含みます</td></tr>
+      <tr><th>加入条件</th><td>本部の開業技術研修の受講（開業技術研修費用 通常価格880,000円・税込／2027年1月〜3月限定キャンペーン割引後価格660,000円・税込）</td></tr>
+      <tr><th>資材費</th><td>洗剤・資材・機材は各店でご用意ください（実費）</td></tr>
+      <tr><th>広告費</th><td>各店の判断で実費</td></tr>
+      <tr><th>契約期間</th><td><strong>2年間</strong>。契約は<strong>2年毎の更新</strong>で、<strong>2年目以降は自動更新</strong>となります（更新時に品質確認を行います）</td></tr>
+      <tr><th>担当エリア</th><td>京都・九州・神奈川など。エリアは面談で相談いたします</td></tr>
+      <tr><th>募集数</th><td>まずは最初の1店舗から。技術と人柄を確認できた方を中心に募集します</td></tr>
+    </table>
+
+    <div class="calc" style="margin-top:18px">
+      <h3 style="margin-bottom:6px">収入イメージ（試算）</h3>
+      <p class="muted" style="margin-bottom:20px;font-size:.94rem">単価と件数を動かして、ご自身のイメージで試算できます。歩合制ではないため、売上からの支出は月会費と経費のみです。</p>
+      <div class="calc-row">
+        <label for="unitPrice">1件平均の単価 <output id="unitPriceOut">16,500円</output></label>
+        <input type="range" id="unitPrice" min="8000" max="30000" step="500" value="16500">
+      </div>
+      <div class="calc-row">
+        <label for="jobs">月の件数 <output id="jobsOut">40件</output></label>
+        <input type="range" id="jobs" min="10" max="80" step="5" value="40">
+      </div>
+      <div class="calc-result">
+        <span>月売上（試算）<br><span class="sales" id="salesOut">約66万円</span></span>
+        <span class="after" id="afterOut">月会費（55,000円）を引くと 約60.5万円（経費別）</span>
+      </div>
+      <p class="disclaimer">※試算であり、収入を保証するものではありません。件数は稼働日数やエリアにより変動します。単価設定と目標件数は、開店前に一緒に決めます。</p>
+    </div>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="card" style="margin-top:0">
+        <h3>本部が提供するもの</h3>
+        <ul class="checklist">
+          <li>「エアコンクリーニング・ハウスクリーニングみっちゃん本舗」の屋号・ブランドの使用許諾</li>
+          <li>技術研修と、開店後の技術相談・フォロー（毎月1回のZoom面談付き）</li>
+          <li>集客ホームページ（月会費に含まれます）</li>
+          <li>顧客台帳（月会費に含まれます）</li>
+          <li>メール受注システム（予約フォームからの受注・通知／月会費に含まれます）</li>
+          <li>システムメンテナンス（保守・更新費用も月会費に含まれます）</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:0">
+        <h3>品質についての約束ごと</h3>
+        <ul class="checklist">
+          <li>本部の技術基準に沿った施工（基準は研修でお伝えします）</li>
+          <li>施工前後の写真報告と、お客様アンケートの実施</li>
+          <li>お客様情報の取り扱いルールの遵守</li>
+          <li>基準を満たさない状態が続く場合は、改善の相談を経て、除名・屋号使用停止となることがあります</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 向いている人・向いていない人 -->
+  <section id="fit">
+    <div class="sec-head">
+      <span class="sec-num">05　対象となる方</span>
+      <h2>向いている人・向いていない人</h2>
+      <p>看板を預ける以上、誰でもよいわけではありません。合わない方には、面談の段階で正直にお伝えします。</p>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="ba-single">
+        <p class="ba-title">「今まで頼んだ業者さんと全然違う」と言ってもらえる仕上がり</p>
+        <div class="ba-pair">
+          <figure class="ba-item"><img src="assets/img-01-ee6342146258.jpg" alt="水垢で白く曇った赤い浴槽（作業前）" loading="eager" fetchpriority="high" decoding="sync"><span class="ba-tag">作業前</span></figure>
+          <figure class="ba-item after"><img src="assets/img-02-dbc618b5442c.jpg" alt="再生研磨で光沢が戻った赤い浴槽（作業後）" loading="eager" fetchpriority="high" decoding="sync"><span class="ba-tag">作業後</span></figure>
+        </div>
+        <p class="ba-caption">この仕上がりを自分の店の仕事にしたい方と、ご一緒したいと考えています。</p>
+      </div>
+    </div>
+    <div class="fit">
+      <div class="fit-col good">
+        <h3>向いている人</h3>
+        <ul>
+          <li>技術を学び、自分の店として独立して運営したい方</li>
+          <li>清掃業の同業者の方、これから独立を検討している方で、面談で技術と人柄を確認できた方</li>
+          <li>個人事業主または法人として活動できる方</li>
+          <li>施工に必要な車両・工具一式をご自身で用意できる方</li>
+          <li>損害賠償保険に加入している方（未加入の場合は加入手続きをご案内します）</li>
+          <li>スマートフォンで写真報告・LINE連絡ができる方</li>
+          <li>「今まで頼んだ業者さんと全然違う」と言ってもらえる仕事を目指す方</li>
+        </ul>
+      </div>
+      <div class="fit-col bad">
+        <h3>向いていない人</h3>
+        <ul>
+          <li>本部から仕事が流れてくることを期待する方（集客は自分の店として行います）</li>
+          <li>収入の保証を求める方（保証はできません。試算はあくまで試算です）</li>
+          <li>技術研修を受けずに看板だけ使いたい方（研修受講が加入条件です）</li>
+          <li>品質基準や写真報告などの約束ごとを守るつもりのない方</li>
+          <li>学んだ技術を第三者へ開示・転用したい方</li>
+          <li>短期間で大きく稼ぐことだけを目的とする方</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>契約までの流れ</h3>
+      <ol class="steps">
+        <li><b>問い合わせ</b><span>下の無料個別相談フォームから送信してください（Instagramのメッセージでも受け付けています）</span></li>
+        <li><b>面談</b><span>事業の考え方をお互いに確認します</span></li>
+        <li><b>条件・費用の確認</b><span>条件・費用はこのページに記載しています。面談でご不明な点をご確認ください</span></li>
+        <li><b>検討期間</b><span>このページの内容をもとに、十分にご検討ください。その場で決めていただく必要はありません</span></li>
+        <li><b>開業技術研修の受講</b><span>加入条件です。開業技術研修費用は通常価格880,000円（税込）、2027年1月〜3月限定の加盟割引キャンペーン期間中は割引後価格660,000円（税込）です。キッチン、レンジフード、浴室、洗面台、トイレ、エアコン分解の研修に加え、ホームページ、メール受注システム、顧客台帳自動転記システム、WEBシステムメンテナンス費を含みます。通常価格のお支払いは現金220,000円＋残り660,000円はクレジットカード決済（分割払い可）です</span></li>
+        <li><b>契約の締結</b><span>契約期間は2年間で、契約は2年毎の更新です。2年目以降は自動更新となります。更新時に品質確認を行います</span></li>
+        <li><b>開店準備</b><span>Googleビジネスプロフィール、集客ホームページ、顧客台帳、メール受注システムを構築します（月会費に含まれます）</span></li>
+        <li><b>開店</b><span>「エアコンクリーニング・ハウスクリーニングみっちゃん本舗 ◯◯店」として、自分の店の運営が始まります</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 無料個別相談フォーム -->
+  <section id="consult">
+    <div class="sec-head">
+      <span class="sec-num">06　無料個別相談</span>
+      <h2>まずは、話を聞くところから</h2>
+      <p>相談は無料です。条件や費用への疑問、エリアの相談、研修との関係など、率直にお聞きください。</p>
+    </div>
+    <div class="card">
+      <img class="consult-photo" src="assets/img-03-202a2762a15d.jpg" alt="再生研磨で鏡のように光沢が戻ったステンレスシンク" loading="eager" fetchpriority="high" decoding="sync">
+      <div class="form-note">入力して<strong>「送信する」ボタンを押すだけ</strong>で、相談内容がそのまま届きます。文章のコピーや、Instagramへの貼り付けは不要です。</div>
+      <p class="error" id="formError" role="alert"></p>
+      <form id="consultForm" novalidate>
+        <div class="field">
+          <label for="fName">お名前<span class="req">必須</span></label>
+          <input type="text" id="fName" name="name" autocomplete="name" placeholder="例）山田 太郎">
+        </div>
+        <div class="field">
+          <label for="fEmail">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="fEmail" name="email" autocomplete="email" inputmode="email" placeholder="例）yamada@example.com">
+          <p class="hint">相談への返信は、こちらのメールアドレスへお送りします。</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">電話番号</label>
+          <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678（任意）">
+        </div>
+        <div class="field">
+          <label for="fArea">開業を希望するエリア<span class="req">必須</span></label>
+          <input type="text" id="fArea" name="area" placeholder="例）京都市、福岡市、横浜市 など（未定でも可）">
+        </div>
+        <div class="field">
+          <label>現在の状況</label>
+          <div class="radio-row" id="fStatus">
+            <label><input type="radio" name="status" value="清掃業の同業者" checked>清掃業の同業者</label>
+            <label><input type="radio" name="status" value="これから独立を検討中">これから独立を検討中</label>
+            <label><input type="radio" name="status" value="その他">その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fMsg">相談したいこと・質問</label>
+          <textarea id="fMsg" name="message" placeholder="例）月会費以外にかかる費用を詳しく知りたいです。開業までの期間の目安も教えてください。"></textarea>
+        </div>
+        <!-- スパム対策用の隠し欄（入力しないでください） -->
+        <div style="display:none" aria-hidden="true">
+          <label>会社名<input type="text" id="fHoney" name="company" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button type="submit" class="btn btn-aqua" id="submitBtn">送信する</button>
+        <p class="privacy-note">入力いただいた内容は、無料個別相談への返信のために使用します。</p>
+      </form>
+      <div class="send-error" id="sendError" role="alert"></div>
+      <div class="result" id="result" role="status" aria-live="polite">
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h3>送信が完了しました</h3>
+        <p>ありがとうございました。相談内容を受け付けました。<br>内容を確認のうえ、ご入力のメールアドレスへご連絡いたします。</p>
+        <button type="button" class="btn-again" id="againBtn">別の内容を送る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 問い合わせ -->
+  <section id="contact" style="padding-bottom:8px">
+    <div class="contact">
+      <h3>お問い合わせは、上のフォームから</h3>
+      <p>条件・費用はこのページに記載しています。ご不明な点は面談でご確認ください。まずは上の無料個別相談フォームから送信してください。Instagramのメッセージでも受け付けています。</p>
+      <span class="handle">Instagram　@j.h.consultant</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>エアコンクリーニング・ハウスクリーニングみっちゃん本舗　代表　橋口 淳</p>
+        <p>収入試算は試算であり、収入を保証するものではありません。</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   フォーム送信先（Google Apps Script ウェブアプリURL）
+   ------------------------------------------------------------
+   ★ 送信先を差し替えるときは、下の ENDPOINT の "" の中に
+     Google Apps Script のウェブアプリURLを貼るだけでOKです。
+     例）var ENDPOINT = "https://script.google.com/macros/s/AKfycb.../exec";
+
+   送信される項目（Apps Script 側では e.parameter で受け取れます）:
+     name / email / phone / area / status / message / source
+   ============================================================ */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzkraBFPOcEGjlu1Ydpq45kpq-6X5aYr0lL-ZBo-D9QK4Kaj83dT5kNdb3if12Jc2mJ/exec";
+
+(function(){
+  // 収入試算
+  var unit=document.getElementById('unitPrice'), jobs=document.getElementById('jobs');
+  var unitOut=document.getElementById('unitPriceOut'), jobsOut=document.getElementById('jobsOut');
+  var salesOut=document.getElementById('salesOut'), afterOut=document.getElementById('afterOut');
+  function fmt(n){return n.toLocaleString('ja-JP');}
+  function man(n){
+    var v=n/10000;
+    return '約'+(Math.round(v*10)/10).toLocaleString('ja-JP')+'万円';
+  }
+  function calc(){
+    var u=+unit.value, j=+jobs.value, sales=u*j;
+    unitOut.textContent=fmt(u)+'円';
+    jobsOut.textContent=j+'件';
+    salesOut.textContent=man(sales);
+    afterOut.textContent='月会費（55,000円）を引くと '+man(sales-55000)+'（経費別）';
+  }
+  unit.addEventListener('input',calc);
+  jobs.addEventListener('input',calc);
+  calc();
+
+  // 無料個別相談フォーム（送信ボタンで ENDPOINT へ直接送信）
+  var form=document.getElementById('consultForm');
+  var err=document.getElementById('formError');
+  var sendError=document.getElementById('sendError');
+  var result=document.getElementById('result');
+  var submitBtn=document.getElementById('submitBtn');
+  var sending=false;
+
+  function showError(text,focusEl){
+    err.textContent=text;
+    err.classList.add('show');
+    if(focusEl){focusEl.focus();}
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sending){return;}
+    err.classList.remove('show');
+    sendError.classList.remove('show');
+    result.classList.remove('show');
+
+    var nameEl=document.getElementById('fName');
+    var emailEl=document.getElementById('fEmail');
+    var areaEl=document.getElementById('fArea');
+    var name=nameEl.value.trim();
+    var email=emailEl.value.trim();
+    var area=areaEl.value.trim();
+
+    if(!name){showError('お名前を入力してください。',nameEl);return;}
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showError('メールアドレスを正しく入力してください。返信先として使用します。',emailEl);return;
+    }
+    if(!area){showError('開業を希望するエリアを入力してください（未定でも構いません）。',areaEl);return;}
+
+    // スパム対策：隠し欄に入力がある場合は送信しない
+    if(document.getElementById('fHoney').value){return;}
+
+    if(!ENDPOINT){
+      sendError.textContent='現在、送信先の接続準備中のため、このフォームからはまだ送信できません。お手数ですが、Instagramのメッセージ（@j.h.consultant）から「VCの相談をしたい」とお送りください。';
+      sendError.classList.add('show');
+      sendError.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+
+    var statusEl=form.querySelector('input[name="status"]:checked');
+    var params=new URLSearchParams();
+    params.append('name',name);
+    params.append('email',email);
+    params.append('phone',document.getElementById('fPhone').value.trim());
+    params.append('area',area);
+    params.append('status',statusEl?statusEl.value:'');
+    params.append('message',document.getElementById('fMsg').value.trim());
+    params.append('source','VC加盟店募集ページ 無料個別相談フォーム');
+
+    sending=true;
+    submitBtn.disabled=true;
+    submitBtn.textContent='送信中です…';
+
+    // Google Apps Script は応答を読み取れない（CORS）ため no-cors で送る。
+    // 送信自体が完了したら完了メッセージを表示する。
+    fetch(ENDPOINT,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:params.toString()
+    }).then(function(){
+      form.reset();
+      form.style.display='none';
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).catch(function(){
+      sendError.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。何度も失敗する場合は、Instagramのメッセージ（@j.h.consultant）からご連絡ください。';
+      sendError.classList.add('show');
+      sendError.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).then(function(){
+      sending=false;
+      submitBtn.disabled=false;
+      submitBtn.textContent='送信する';
+    });
+  });
+
+  document.getElementById('againBtn').addEventListener('click',function(){
+    result.classList.remove('show');
+    form.style.display='';
+    document.getElementById('fName').focus();
+  });
+})();
+</script>
+</body>
+</html>
